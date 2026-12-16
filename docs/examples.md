@@ -3,6 +3,7 @@
 ## Recorded example
 
 Open [the video player](index.html) from a local checkout in your system browser.
+Both videos autoplay muted and loop until you pause them.
 If VS Code's integrated browser cannot play local files, serve `docs/` over
 HTTP or use the interactive links below the videos.
 
