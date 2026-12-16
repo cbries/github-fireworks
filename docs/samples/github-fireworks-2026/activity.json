@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "source": "offline",
+  "synthetic": false,
+  "year": 2026,
+  "timezone": "Europe/Berlin",
+  "period": {
+    "from": "2025-12-31T23:00:00.000Z",
+    "to": "2026-12-16T05:04:46.739Z"
+  },
+  "coverage": {
+    "complete": false,
+    "repositoriesChecked": 61,
+    "repositoriesActive": 26,
+    "repositoriesIncomplete": 0
+  },
+  "statistics": {
+    "commits": 3367,
+    "pullRequestsCreated": 1086,
+    "activeDays": 289,
+    "activeMonths": 12
+  },
+  "technologies": [],
+  "months": [
+    {
+      "month": 1,
+      "commits": 477,
+      "pullRequestsCreated": 104,
+      "activeDays": 28
+    },
+    {
+      "month": 2,
+      "commits": 353,
+      "pullRequestsCreated": 85,
+      "activeDays": 27
+    },
+    {
+      "month": 3,
+      "commits": 428,
+      "pullRequestsCreated": 103,
+      "activeDays": 31
+    },
+    {
+      "month": 4,
+      "commits": 207,
+      "pullRequestsCreated": 72,
+      "activeDays": 21
+    },
+    {
+      "month": 5,
+      "commits": 316,
+      "pullRequestsCreated": 125,
+      "activeDays": 31
+    },
+    {
+      "month": 6,
+      "commits": 127,
+      "pullRequestsCreated": 44,
+      "activeDays": 18
+    },
+    {
+      "month": 7,
+      "commits": 245,
+      "pullRequestsCreated": 82,
+      "activeDays": 26
+    },
+    {
+      "month": 8,
+      "commits": 112,
+      "pullRequestsCreated": 28,
+      "activeDays": 9
+    },
+    {
+      "month": 9,
+      "commits": 244,
+      "pullRequestsCreated": 73,
+      "activeDays": 26
+    },
+    {
+      "month": 10,
+      "commits": 402,
+      "pullRequestsCreated": 113,
+      "activeDays": 29
+    },
+    {
+      "month": 11,
+      "commits": 354,
+      "pullRequestsCreated": 181,
+      "activeDays": 30
+    },
+    {
+      "month": 12,
+      "commits": 102,
+      "pullRequestsCreated": 76,
+      "activeDays": 13
+    }
+  ],
+  "storyEvents": []
+}

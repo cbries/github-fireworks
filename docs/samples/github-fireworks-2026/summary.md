@@ -1,0 +1,10 @@
+# GitHub Fireworks 2026
+
+This recap contains only verified, aggregated contribution counts.
+Coverage: all visible repositories were analyzed, but the Search API supplement was capped or incomplete, so contributions outside them may be missing.
+Repositories checked: 61; incomplete: 0.
+Commits: 3367; pull requests created: 1086; active days: 289.
+The scene is generated from anonymized aggregates. Repository names, titles, code, and identifiers are not included.
+
+Rendering: 1280x720, 30 FPS, 30 seconds.
+Files: github-fireworks-2026.mp4, github-fireworks-2026-cover.png, github-fireworks-2026-finale.png, github-fireworks-2026.gif, github-fireworks-2026.html

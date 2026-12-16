@@ -1,0 +1,40 @@
+{
+  "applicationVersion": "0.1.0",
+  "schemaVersion": 1,
+  "year": 2026,
+  "period": {
+    "from": "2025-12-31T23:00:00.000Z",
+    "to": "2026-12-16T05:04:46.739Z"
+  },
+  "coverage": {
+    "complete": false,
+    "repositoriesChecked": 61,
+    "repositoriesActive": 26,
+    "repositoriesIncomplete": 0
+  },
+  "durationSeconds": 30,
+  "fps": 30,
+  "resolution": "1080x1350",
+  "seed": 2026,
+  "renderer": "WebKit WebGL",
+  "framesRendered": 900,
+  "renderDurationMs": 203334,
+  "outputChecksumsSha256": {
+    "github-fireworks-2026-portrait.mp4": "231fc0e56695ee80a0f4d02ae06af6ebf303d61c901ee61ad3c1f36b43eda8b0",
+    "github-fireworks-2026-portrait-cover.png": "cf2a23c474c17a389fb38c9d7c88d62305f9ab7c8988d0c100153a877a961c6b",
+    "github-fireworks-2026-portrait-finale.png": "5b648a3d474e49131f78e9033f322e5617c5e1993a33e4f1788d52432ae99e4f",
+    "github-fireworks-2026-portrait.gif": "9ffd11f2f2ede5edb66d574c43dd7770acf8da4889dabd72a4cf89007767ade9",
+    "github-fireworks-2026-portrait.html": "216342d89a13862f247dc286f92792bc3e150c1c508807e6dd79a45a615f979a"
+  },
+  "validation": {
+    "video": {
+      "codec_name": "h264",
+      "width": 1080,
+      "height": 1350,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "30/1",
+      "duration": "30.000000",
+      "nb_frames": "900"
+    }
+  }
+}

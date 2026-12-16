@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>2026 in code · GitHub Fireworks</title>
+  <meta name="description" content="Watch a year of commits and pull requests light up a winter skyline in two 30-second GitHub Fireworks videos.">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: auto;
+      padding: 0 5% 2rem;
+      max-width: 1440px;
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 15% 0%, #191d40, transparent 60%),
+                  radial-gradient(ellipse at 95% 55%, #25142b, transparent 55%), #070a15;
+      color: #fffaf4;
+      font: 1rem/1.5 system-ui, sans-serif;
+    }
+    header, .intro, figcaption, footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    header { padding: 1.25rem 0; border-bottom: 1px solid #ffffff24; }
+    strong { display: flex; align-items: center; gap: .6rem; letter-spacing: -.03em; }
+    a { color: #ffda92; text-underline-offset: .22em; text-decoration-color: #ffda9266; }
+    a:hover, a:focus-visible { color: white; text-decoration-color: currentColor; }
+    .intro { margin: clamp(1.5rem, 4vw, 3rem) 0 2rem; }
+    h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1.12; letter-spacing: -.06em; margin: 0; }
+    h1 span {
+      background: linear-gradient(110deg, #ffdb79, #ff7ca6);
+      background-clip: text;
+      color: transparent;
+    }
+    p, dl, dd, figure { margin: 0; }
+    p, dt, figcaption span, footer { color: #b9c1da; }
+    .intro p { margin-top: .6rem; }
+    dl { display: flex; gap: clamp(1.2rem, 4vw, 3.5rem); }
+    dl div { display: flex; flex-direction: column-reverse; }
+    dd { font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 650; letter-spacing: -.04em; }
+    dt, figcaption, header a, footer { font-size: .875rem; }
+    .films { display: grid; grid-template-columns: 20fr 9fr; gap: 1.5rem; }
+    figure { min-width: 0; }
+    video {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: .85rem;
+      outline: 1px solid #ffffff30;
+      background: #030410;
+    }
+    video:focus-visible { outline: 3px solid #ffda92; }
+    [role="alert"] { margin-top: .75rem; color: #ffbfcc; }
+    figcaption { margin-top: 1rem; gap: .8rem; }
+    figcaption b { margin-right: auto; font-size: 1rem; }
+    figcaption span { font-size: .875rem; font-weight: 400; margin-left: .25rem; }
+    footer { margin-top: 2rem; border-top: 1px solid #ffffff24; padding-top: 1.25rem; }
+    footer p { max-width: 78ch; }
+    @media (max-width: 56rem) {
+      .films { grid-template-columns: 1fr; gap: 2rem; }
+      figure:last-child { width: min(100%, 28rem); margin: auto; }
+    }
+    @media (max-width: 36rem) {
+      .intro { margin-bottom: 1.25rem; }
+      dl { width: 100%; justify-content: space-between; gap: .5rem; }
+      dt, .intro p { font-size: .8125rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+        <path stroke="#ffda83" d="M16 2v8m0 12v8M2 16h8m12 0h8M6 6l6 6m8 8 6 6M6 26l6-6m8-8 6-6"/>
+        <path stroke="#ff81ac" d="M11 4l1 3m8 18 1 3M4 21l3-1m18-8 3-1M4 11l3 1m18 8 3 1M11 28l1-3m8-18 1-3"/>
+      </svg>
+      GitHub Fireworks
+    </strong>
+    <a href="https://github.com/cbries/github-fireworks">View on GitHub ↗</a>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <h1><span>2026</span> in code</h1>
+        <p>30 seconds · German text · No audio</p>
+      </div>
+      <dl>
+        <div><dt>Commits</dt><dd>3,367</dd></div>
+        <div><dt>Pull requests</dt><dd>1,086</dd></div>
+        <div><dt>Active days</dt><dd>289</dd></div>
+      </dl>
+    </div>
+    <div class="films">
+      <figure>
+        <video controls playsinline preload="none" width="1280" height="720" aria-labelledby="landscape"
+               poster="samples/github-fireworks-2026/github-fireworks-2026-cover.png"
+               src="samples/github-fireworks-2026/github-fireworks-2026.mp4"></video>
+        <figcaption>
+          <b id="landscape">Landscape <span>16:9</span></b>
+          <a href="samples/github-fireworks-2026/github-fireworks-2026.html" aria-label="Interactive landscape animation">Interactive</a>
+          <a href="samples/github-fireworks-2026/github-fireworks-2026.mp4" download aria-label="Download landscape MP4">MP4 ↓</a>
+        </figcaption>
+      </figure>
+      <figure>
+        <video controls playsinline preload="none" width="1080" height="1350" aria-labelledby="portrait"
+               poster="samples/github-fireworks-2026-portrait/github-fireworks-2026-portrait-finale.png"
+               src="samples/github-fireworks-2026-portrait/github-fireworks-2026-portrait.mp4"></video>
+        <figcaption>
+          <b id="portrait">Portrait <span>4:5</span></b>
+          <a href="samples/github-fireworks-2026-portrait/github-fireworks-2026-portrait.html" aria-label="Interactive portrait animation">Interactive</a>
+          <a href="samples/github-fireworks-2026-portrait/github-fireworks-2026-portrait.mp4" download aria-label="Download portrait MP4">MP4 ↓</a>
+        </figcaption>
+      </figure>
+    </div>
+  </main>
+  <footer>
+    <p>Both films use the same anonymized GitHub activity through December 16, 2026.
+      GitHub Search returned incomplete results, so some contributions may be missing.</p>
+    <a href="samples/github-fireworks-2026/activity.json">Activity data (JSON)</a>
+  </footer>
+  <script>
+    for (const video of document.querySelectorAll("video")) {
+      video.addEventListener("error", () => {
+        const message = document.createElement("p");
+        message.setAttribute("role", "alert");
+        message.textContent = "Video unavailable here. Open this page in your system browser or try the interactive version.";
+        video.after(message);
+      }, { once: true });
+    }
+  </script>
+</body>
+</html>

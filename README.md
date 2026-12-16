@@ -8,6 +8,33 @@ generation service, and keeps GitHub credentials out of the browser and output.
 The renderer is an early, working foundation; several features in the broader
 product vision are not implemented yet.
 
+## Watch a real example
+
+<p align="center">
+  <a href="docs/samples/github-fireworks-2026/github-fireworks-2026.mp4?raw=true">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="docs/samples/github-fireworks-2026/github-fireworks-2026-cover.png">
+      <img width="68%" src="docs/samples/landscape.webp" alt="Landscape MP4: fireworks over the skyline and a monthly contribution chart">
+    </picture>
+  </a>
+  <a href="docs/samples/github-fireworks-2026-portrait/github-fireworks-2026-portrait.mp4?raw=true">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="docs/samples/github-fireworks-2026-portrait/github-fireworks-2026-portrait-cover.png">
+      <img width="30.6%" src="docs/samples/portrait.webp" alt="Portrait MP4: the same fireworks with contribution counts above the city">
+    </picture>
+  </a>
+</p>
+
+**Full videos** (30 seconds, German text, no audio):
+[Landscape MP4 · 16:9](docs/samples/github-fireworks-2026/github-fireworks-2026.mp4?raw=true) ·
+[Portrait MP4 · 4:5](docs/samples/github-fireworks-2026-portrait/github-fireworks-2026-portrait.mp4?raw=true)
+
+Open [docs/index.html](docs/index.html) in a browser after cloning to play both
+videos or explore the interactive versions. No Docker or token needed.
+Both show the same anonymized activity through December 16, 2026. GitHub Search
+results were incomplete, so some contributions may be missing.
+[Browse all sample files](docs/samples/).
+
 ## Run a fully offline demo
 
 ```sh

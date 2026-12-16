@@ -8,6 +8,33 @@ benötigt keinen kostenpflichtigen Generierungsdienst und hält GitHub-Tokens au
 Browser und Exporten heraus. Dies ist ein lauffähiges Grundprodukt; mehrere
 Funktionen der umfassenderen Produktvision fehlen noch.
 
+## Ein echtes Beispiel ansehen
+
+<p align="center">
+  <a href="docs/samples/github-fireworks-2026/github-fireworks-2026.mp4?raw=true">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="docs/samples/github-fireworks-2026/github-fireworks-2026-cover.png">
+      <img width="68%" src="docs/samples/landscape.webp" alt="MP4 im Querformat: Feuerwerk über der Stadt mit monatlichem Beitragsdiagramm">
+    </picture>
+  </a>
+  <a href="docs/samples/github-fireworks-2026-portrait/github-fireworks-2026-portrait.mp4?raw=true">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="docs/samples/github-fireworks-2026-portrait/github-fireworks-2026-portrait-cover.png">
+      <img width="30.6%" src="docs/samples/portrait.webp" alt="MP4 im Hochformat: dasselbe Feuerwerk mit Beitragszahlen über der Stadt">
+    </picture>
+  </a>
+</p>
+
+**Ganze Videos** (30 Sekunden, deutscher Text, ohne Ton):
+[Querformat · MP4 · 16:9](docs/samples/github-fireworks-2026/github-fireworks-2026.mp4?raw=true) ·
+[Hochformat · MP4 · 4:5](docs/samples/github-fireworks-2026-portrait/github-fireworks-2026-portrait.mp4?raw=true)
+
+Öffne nach dem Klonen [docs/index.html](docs/index.html) im Browser, um beide
+Videos abzuspielen oder die interaktiven Varianten auszuprobieren. Dafür brauchst
+du weder Docker noch ein Token. Beide zeigen dieselbe anonymisierte Aktivität
+bis zum 16. Dezember 2026. Da die GitHub-Suche unvollständige Ergebnisse
+lieferte, können Beiträge fehlen. [Alle Beispieldateien ansehen](docs/samples/).
+
 ## Vollständig offline testen
 
 ```sh

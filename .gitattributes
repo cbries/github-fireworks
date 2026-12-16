@@ -1,0 +1,2 @@
+# Keep the exported samples byte-for-byte intact for checksums.sha256.
+docs/samples/github-fireworks-*/** -text linguist-generated=true
