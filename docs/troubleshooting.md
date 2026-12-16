@@ -6,6 +6,9 @@
   sandbox for the non-root user (including the needed user-namespace support).
   This project's default keeps the Chromium sandbox enabled; do not add
   `--privileged`, `SYS_ADMIN`, or an unconfined seccomp profile as a workaround.
+  On Ubuntu 24.04 runners, AppArmor can restrict user namespaces for Playwright's
+  Chromium. CI therefore runs `--doctor` and all four export formats in the
+  container job. The Node job checks the CLI with `--demo --analyze-only`.
   With Docker, pass `--security-opt seccomp=seccomp/chromium.json` (see
   [seccomp/README.md](../seccomp/README.md)). Rootless Podman is an alternative:
 
