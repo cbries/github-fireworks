@@ -35,6 +35,36 @@ Both show the same anonymized activity through December 16, 2026. GitHub Search
 results were incomplete, so some contributions may be missing.
 [Browse all sample files](docs/samples/).
 
+## Run with ChatGPT, Claude or GitHub Copilot
+
+Copy the prompt below into a chat or coding agent. No skill installation is
+required. Direct execution needs a terminal and Docker. For a personal recap,
+set a [read-only `GH_TOKEN`](docs/github-authentication.md) in the agent's
+local environment, **never in chat**. Change the year and time zone as needed.
+
+```text
+Create my GitHub Fireworks recap now using the existing renderer at
+https://github.com/cbries/github-fireworks. Use the local checkout or clone
+the repo. Follow SKILL.md and the Docker examples in README.md. Build
+github-fireworks:local if missing. If you can't run Docker, give me the
+exact commands to run locally instead.
+
+I authorize read-only GitHub access using the GH_TOKEN I set for this run.
+Never ask for or display its value. Use it only to collect my activity once:
+--year 2026 --timezone Europe/Berlin --scope all --analyze-only
+Mount the folder containing activity.json read-only at /input. Render
+without the token:
+--input /input/activity.json --offline --render-only --format all
+If GH_TOKEN is missing, skip analysis and use --demo --preview --format all
+instead. Clearly label the results as synthetic.
+
+Render both landscape (16:9) and portrait (4:5, --orientation portrait)
+with Docker networking disabled (--network none). Use a fresh output folder
+separate from the analysis. Don't overwrite or publish anything. Check the
+exit codes and each render-manifest.json. Verify the MP4s with FFprobe.
+Give me the file paths and report any errors or gaps in coverage.
+```
+
 ## Run a fully offline demo
 
 ```sh
