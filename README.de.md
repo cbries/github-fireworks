@@ -35,6 +35,39 @@ du weder Docker noch ein Token. Beide zeigen dieselbe anonymisierte Aktivität
 bis zum 16. Dezember 2026. Da die GitHub-Suche unvollständige Ergebnisse
 lieferte, können Beiträge fehlen. [Alle Beispieldateien ansehen](docs/samples/).
 
+## Mit ChatGPT, Claude oder GitHub Copilot ausführen
+
+Kopiere den Prompt in einen Chat oder Coding-Agenten. Du musst keinen Skill
+installieren. Für die direkte Ausführung braucht der Agent ein Terminal und
+Docker. Für deinen persönlichen Rückblick hinterlege ein
+[GitHub-Token mit reinen Leserechten](docs/github-authentication.md) als
+`GH_TOKEN` in der lokalen Umgebung des Agenten, **niemals im Chat**.
+Passe Jahr und Zeitzone bei Bedarf an.
+
+```text
+Erstelle jetzt meinen GitHub-Jahresrückblick mit dem vorhandenen Renderer aus
+https://github.com/cbries/github-fireworks. Nutze die lokale Kopie oder klone
+das Repo. Folge SKILL.md und den Docker-Beispielen in README.de.md. Baue
+github-fireworks:local, falls das Image fehlt. Wenn du Docker nicht ausführen
+kannst, gib mir stattdessen die genauen Befehle für mein lokales Terminal.
+
+Ich erlaube lesenden GitHub-Zugriff mit dem für diesen Lauf gesetzten GH_TOKEN.
+Frage nie nach dem Tokenwert und gib ihn nicht aus. Verwende das Token nur,
+um meine Aktivität einmalig abzurufen:
+--year 2026 --timezone Europe/Berlin --scope all --analyze-only
+Binde den Ordner mit activity.json schreibgeschützt unter /input ein und
+rendere ohne Token:
+--input /input/activity.json --offline --render-only --format all
+Fehlt GH_TOKEN, überspringe die Analyse. Nutze stattdessen
+--demo --preview --format all und kennzeichne die Daten als synthetisch.
+
+Rendere im Querformat (16:9) und im Hochformat (4:5, --orientation portrait)
+jeweils ohne Netzwerkzugriff (--network none). Nutze einen neuen Ausgabeordner
+getrennt von der Analyse. Überschreibe und veröffentliche nichts. Prüfe die
+Exitcodes und beide Dateien namens render-manifest.json. Prüfe die MP4s mit
+FFprobe. Nenne mir die Dateipfade sowie eventuelle Fehler und Datenlücken.
+```
+
 ## Vollständig offline testen
 
 ```sh
