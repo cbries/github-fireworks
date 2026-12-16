@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/cbries/github-fireworks/schemas/render-manifest.schema.json",
+  "title": "Render manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["applicationVersion", "schemaVersion", "year", "period", "coverage", "durationSeconds", "fps", "resolution", "seed", "renderer", "framesRendered", "renderDurationMs", "outputChecksumsSha256", "validation"],
+  "properties": {
+    "applicationVersion": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "year": { "type": "integer" },
+    "period": { "type": "object" },
+    "coverage": { "type": "object" },
+    "durationSeconds": { "type": "integer", "minimum": 1 },
+    "fps": { "type": "integer", "minimum": 1, "maximum": 60 },
+    "resolution": { "type": "string", "pattern": "^\\d+x\\d+$" },
+    "seed": { "type": "integer", "minimum": 0 },
+    "renderer": { "type": "string" },
+    "framesRendered": { "type": "integer", "minimum": 1 },
+    "renderDurationMs": { "type": "integer", "minimum": 0 },
+    "outputChecksumsSha256": { "type": "object", "additionalProperties": { "type": "string", "pattern": "^[a-f0-9]{64}$" } },
+    "validation": { "type": "object" }
+  }
+}

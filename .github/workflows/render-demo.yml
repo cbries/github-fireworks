@@ -1,0 +1,38 @@
+name: Render synthetic demo
+
+on:
+  workflow_dispatch:
+    inputs:
+      year:
+        description: Year shown in the synthetic story
+        required: true
+        default: "2026"
+      seed:
+        description: Deterministic scene seed
+        required: true
+        default: "2026"
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Build image
+        run: docker build -t github-fireworks:demo .
+      - name: Render offline sample
+        run: |
+          mkdir -p "$RUNNER_TEMP/fireworks"
+          chmod a+rwx "$RUNNER_TEMP/fireworks"
+          docker run --rm --network none --shm-size=1gb --security-opt seccomp=seccomp/chromium.json \
+            -v "$RUNNER_TEMP/fireworks:/output" \
+            github-fireworks:demo --demo --year "${{ inputs.year }}" --seed "${{ inputs.seed }}" \
+            --preview --format mp4,gif,png,html --output /output
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: github-fireworks-demo
+          path: ${{ runner.temp }}/fireworks/
+          if-no-files-found: error
+          retention-days: 7

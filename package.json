@@ -1,0 +1,32 @@
+{
+  "name": "github-fireworks",
+  "version": "0.1.0",
+  "private": false,
+  "description": "A privacy-first, deterministic GitHub year-in-review renderer.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "github-fireworks": "dist/src/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && esbuild src/renderer/client.ts --bundle --platform=browser --format=iife --outfile=dist/renderer.js",
+    "start": "node dist/src/cli.js",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "playwright": "1.66.0",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.1",
+    "@types/three": "0.187.0",
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": ">=22 <23"
+  }
+}

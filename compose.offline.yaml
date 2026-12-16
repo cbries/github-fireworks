@@ -1,0 +1,16 @@
+services:
+  github-fireworks:
+    build: .
+    image: github-fireworks:local
+    user: "${GF_UID:-1000}:${GF_GID:-1000}"
+    network_mode: none
+    read_only: true
+    security_opt:
+      - seccomp=./seccomp/chromium.json
+    tmpfs:
+      - /tmp:size=1g,mode=1777
+      - /dev/shm:size=1g
+    volumes:
+      - ./input:/input:ro,z
+      - ./output:/output:Z
+    command: ["--input", "/input/activity.json", "--offline", "--render-only", "--format", "all"]

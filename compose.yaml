@@ -1,0 +1,13 @@
+services:
+  github-fireworks:
+    build: .
+    image: github-fireworks:local
+    user: "${GF_UID:-1000}:${GF_GID:-1000}"
+    environment:
+      TZ: Europe/Berlin
+    volumes:
+      - ./output:/output:Z
+    shm_size: 1gb
+    security_opt:
+      - seccomp=./seccomp/chromium.json
+    command: ["--demo", "--preview", "--format", "all"]

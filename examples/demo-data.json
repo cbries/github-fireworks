@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "source": "demo",
+  "synthetic": true,
+  "year": 2026,
+  "timezone": "UTC",
+  "period": { "from": "2026-01-01T00:00:00.000Z", "to": "2026-12-31T23:59:59.999Z" },
+  "coverage": { "complete": true, "repositoriesChecked": 8, "repositoriesActive": 6, "repositoriesIncomplete": 0 },
+  "statistics": { "commits": 729, "pullRequestsCreated": 164, "activeDays": 267, "activeMonths": 12 },
+  "technologies": [
+    { "category": "backend", "label": "TypeScript", "weight": 0.48 },
+    { "category": "database", "label": "SQL", "weight": 0.27 },
+    { "category": "automation", "label": "Docker", "weight": 0.25 }
+  ],
+  "months": [
+    { "month": 1, "commits": 35, "pullRequestsCreated": 8, "activeDays": 15 },
+    { "month": 2, "commits": 42, "pullRequestsCreated": 11, "activeDays": 19 },
+    { "month": 3, "commits": 59, "pullRequestsCreated": 14, "activeDays": 22 },
+    { "month": 4, "commits": 71, "pullRequestsCreated": 17, "activeDays": 25 },
+    { "month": 5, "commits": 81, "pullRequestsCreated": 19, "activeDays": 26 },
+    { "month": 6, "commits": 90, "pullRequestsCreated": 21, "activeDays": 27 },
+    { "month": 7, "commits": 79, "pullRequestsCreated": 20, "activeDays": 25 },
+    { "month": 8, "commits": 66, "pullRequestsCreated": 18, "activeDays": 23 },
+    { "month": 9, "commits": 62, "pullRequestsCreated": 14, "activeDays": 24 },
+    { "month": 10, "commits": 54, "pullRequestsCreated": 9, "activeDays": 22 },
+    { "month": 11, "commits": 48, "pullRequestsCreated": 7, "activeDays": 20 },
+    { "month": 12, "commits": 42, "pullRequestsCreated": 6, "activeDays": 19 }
+  ],
+  "storyEvents": [{ "month": 8, "category": "milestone", "intensity": 0.82 }]
+}

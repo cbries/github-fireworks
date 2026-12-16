@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/cbries/github-fireworks/schemas/activity.schema.json",
+  "title": "Anonymized GitHub Fireworks Activity",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "source", "synthetic", "year", "timezone", "period", "coverage", "statistics", "technologies", "months", "storyEvents"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "source": { "enum": ["demo", "github", "offline"] },
+    "synthetic": { "type": "boolean" },
+    "year": { "type": "integer", "minimum": 2008, "maximum": 9998 },
+    "timezone": { "type": "string" },
+    "period": {
+      "type": "object", "additionalProperties": false, "required": ["from", "to"],
+      "properties": { "from": { "type": "string", "format": "date-time" }, "to": { "type": "string", "format": "date-time" } }
+    },
+    "coverage": {
+      "type": "object", "additionalProperties": false,
+      "required": ["complete", "repositoriesChecked", "repositoriesActive", "repositoriesIncomplete"],
+      "properties": {
+        "complete": { "type": "boolean" },
+        "repositoriesChecked": { "type": "integer", "minimum": 0 },
+        "repositoriesActive": { "type": "integer", "minimum": 0 },
+        "repositoriesIncomplete": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "statistics": {
+      "type": "object", "additionalProperties": false,
+      "required": ["commits", "pullRequestsCreated", "activeDays", "activeMonths"],
+      "properties": {
+        "commits": { "type": "integer", "minimum": 0 },
+        "pullRequestsCreated": { "type": "integer", "minimum": 0 },
+        "activeDays": { "type": "integer", "minimum": 0, "maximum": 366 },
+        "activeMonths": { "type": "integer", "minimum": 0, "maximum": 12 }
+      }
+    },
+    "technologies": {
+      "type": "array", "maxItems": 20,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["category", "label", "weight"],
+        "properties": {
+          "category": { "enum": ["language", "database", "container", "frontend", "backend", "automation"] },
+          "label": { "enum": ["C#", "Java", "JavaScript", "TypeScript", "Python", "Go", "Rust", "SQL", "HTML/CSS", "Docker", "Kubernetes"] },
+          "weight": { "type": "number", "minimum": 0, "maximum": 1 }
+        }
+      }
+    },
+    "months": {
+      "type": "array", "minItems": 12, "maxItems": 12,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["month", "commits", "pullRequestsCreated", "activeDays"],
+        "properties": {
+          "month": { "type": "integer", "minimum": 1, "maximum": 12 },
+          "commits": { "type": "integer", "minimum": 0 },
+          "pullRequestsCreated": { "type": "integer", "minimum": 0 },
+          "activeDays": { "type": "integer", "minimum": 0, "maximum": 31 }
+        }
+      }
+    },
+    "storyEvents": {
+      "type": "array", "maxItems": 100,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["month", "category", "intensity"],
+        "properties": {
+          "month": { "type": "integer", "minimum": 1, "maximum": 12 },
+          "category": { "enum": ["automation", "milestone", "tests", "documentation", "refactoring", "delivery", "bugfix"] },
+          "intensity": { "type": "number", "minimum": 0, "maximum": 1 }
+        }
+      }
+    }
+  }
+}

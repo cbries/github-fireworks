@@ -1,0 +1,11 @@
+{
+  "year": 2026,
+  "timezone": "Europe/Berlin",
+  "scope": "all",
+  "output": "/output",
+  "format": "mp4,png",
+  "duration": 8,
+  "fps": 15,
+  "resolution": "640x360",
+  "seed": 2026
+}
