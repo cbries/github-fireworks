@@ -21,8 +21,11 @@ The interactive HTML versions require WebGL2 and bundle
 To host the player on GitHub Pages, select **Settings → Pages → Deploy from a
 branch**, then choose the branch containing the samples and **/docs**. This
 publishes the contents of `docs/`, including the anonymized JSON. Use the URL
-shown by GitHub once deployment finishes. The [social preview](social-preview.png)
+shown by GitHub once deployment finishes. The page uses the
+[social preview](social-preview.png) for shared links; the repository preview
 can be uploaded separately under **Settings → General → Social preview**.
+If the page is hosted at a different URL, update the canonical, Open Graph,
+Twitter and structured-data URLs in [index.html](index.html).
 
 ## Synthetic examples
 
