@@ -21,10 +21,7 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - run: node dist/src/cli.js --doctor --output /tmp/gf-doctor
-      - run: node dist/src/cli.js --demo --preview --format mp4,gif,png,html --output /tmp/gf-ci
+      - run: node dist/src/cli.js --demo --analyze-only --output "$RUNNER_TEMP/gf-ci"
 
   container:
     runs-on: ubuntu-24.04
@@ -33,4 +30,4 @@ jobs:
       - run: docker build --tag github-fireworks:ci .
       - run: docker run --rm --shm-size=1gb --security-opt seccomp=seccomp/chromium.json github-fireworks:ci --doctor --output /tmp
       - run: mkdir -p "$RUNNER_TEMP/output" && chmod a+rwx "$RUNNER_TEMP/output"
-      - run: docker run --rm --network none --shm-size=1gb --security-opt seccomp=seccomp/chromium.json -v "$RUNNER_TEMP/output:/output" github-fireworks:ci --demo --preview --format mp4,png
+      - run: docker run --rm --network none --shm-size=1gb --security-opt seccomp=seccomp/chromium.json -v "$RUNNER_TEMP/output:/output" github-fireworks:ci --demo --preview --format mp4,gif,png,html
