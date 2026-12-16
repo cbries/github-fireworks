@@ -41,6 +41,50 @@ Organisationsfreigaben tatsächlich erteilt sein. Details und Grenzen:
 [GitHub-Authentifizierung](docs/github-authentication.md) und
 [Datenschutz](docs/privacy.md).
 
+### Organisations-Repositories einbeziehen
+
+Wie im Schwesterprojekt *github-wrapped* liest der Collector
+`/user/repos?visibility=all&affiliation=owner,collaborator,organization_member`,
+vereinigt `/user/orgs` mit allen Organisationen, denen eines dieser Repositories
+gehört, liest `/orgs/{org}/repos?type=all`, entfernt Duplikate über die
+Repository-ID und ergänzt bei `--scope all` Beiträge außerhalb dieses Bestands
+über die Search API.
+
+Welche Organisationen sichtbar sind, hängt vom Token ab. Ein `GITHUB_TOKEN` aus
+der Shell (z. B. aus IDE oder CI) sieht oft weniger als dein `gh`-Login. So
+nutzt du das Keyring-Token der GitHub CLI, ohne es auszugeben:
+
+```sh
+mkdir -p output && GH_TOKEN="$(env -u GITHUB_TOKEN -u GH_TOKEN gh auth token)" \
+  docker run --rm --shm-size=1gb \
+  --security-opt seccomp=seccomp/chromium.json \
+  --user "$(id -u):$(id -g)" \
+  -e GH_TOKEN \
+  -v "$PWD/output:/output:Z" \
+  github-fireworks:local --year 2026 --timezone Europe/Berlin --scope all --format all
+```
+
+- `--scope personal|org|all`: eigene, Organisations- oder alle Repositories.
+- `--orgs ORG1,ORG2`: nur diese Organisationen (Allowlist).
+- `--exclude OWNER` bzw. `--exclude OWNER/REPO` (kommagetrennt): hat immer Vorrang.
+- `--no-search`: Search-API-Ergänzung abschalten. Sie entfällt auch bei
+  `--orgs`/`--exclude`, da Suchtreffer nicht zuverlässig filterbar sind. Die
+  Suche liefert höchstens 1.000 Treffer je Anfrage; wird die Grenze erreicht,
+  gilt die Abdeckung als unvollständig.
+
+Klassische Tokens brauchen `read:org`; SSO-Organisationen müssen das Token
+autorisieren, Fine-grained Tokens müssen von der Organisation freigegeben sein.
+
+## Hochformat und Lesbarkeit
+
+`--orientation portrait` rendert ein 4:5-Hochformat (1080x1350, mit `--preview`
+720x900), das im LinkedIn- und Instagram-Feed die meiste Fläche bekommt.
+`--resolution 1080x1920` ergibt 9:16 für Stories; jede Auflösung, die höher als
+breit ist, nutzt automatisch das Hochformat-Layout. Die Ausgabe landet in
+`github-fireworks-<Jahr>-portrait/`, Quer- und Hochformat können also
+nebeneinander liegen. Alle Texte und Kennzahlen skalieren mit dem Bild und
+bleiben auch bei etwa 550 px Breite (kleines Feed-Fenster) lesbar.
+
 ## Offline-Eingabe und Diagnose
 
 ```sh

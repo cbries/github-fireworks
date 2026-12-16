@@ -14,6 +14,15 @@ membership visibility may require additional organization access. Check the
 response `X-Accepted-GitHub-Permissions` header and endpoint documentation for
 the current account and token type.
 
+Organization repositories are discovered from `/user/repos` (affiliation
+`organization_member`), `/user/orgs`, and the owners of visible repositories,
+then read via `/orgs/{org}/repos?type=all`. A classic token needs `read:org`
+to list private organization memberships; SSO-enforcing organizations must
+authorize the token; fine-grained tokens must be approved by the organization.
+A `GITHUB_TOKEN` exported by an IDE or CI often sees far fewer repositories than
+the GitHub CLI login. `GH_TOKEN="$(env -u GITHUB_TOKEN -u GH_TOKEN gh auth token)"`
+passes the keyring token to Docker without printing it.
+
 For private repositories, explicitly grant the selected repositories;
 organization policy, approval, or SSO may be required. Public-only credentials
 cannot establish private repository coverage. The legacy classic `repo` scope

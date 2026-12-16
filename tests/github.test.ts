@@ -51,4 +51,36 @@ describe("GitHub activity collection", () => {
     expect(activity.coverage.complete).toBe(false);
     expect(activity.coverage.repositoriesIncomplete).toBe(1);
   });
+
+  it("enumerates organization repositories and supplements contributions found only via search", async () => {
+    const fetchMock = vi.fn(async (input: string | URL | Request) => {
+      const url = String(input);
+      if (url.endsWith("/user")) return response({ login: "me" });
+      if (url.includes("/user/repos")) return response([]);
+      if (url.includes("/user/orgs")) return response([{ login: "acme" }]);
+      if (url.includes("/orgs/acme/repos")) return response([
+        { id: 10, name: "internal", fork: false, archived: false, owner: { login: "acme" } }
+      ]);
+      if (url.includes("/repos/acme/internal/commits?")) return response([
+        { sha: "org-sha", author: { login: "me" }, commit: { author: { date: "2024-03-01T10:00:00Z" }, message: "x" }, parents: [{}] }
+      ]);
+      if (url.includes("/repos/acme/internal/pulls?")) return response([]);
+      if (url.includes("/search/commits")) return response({ total_count: 2, incomplete_results: false, items: [
+        { sha: "org-sha", author: { login: "me" }, commit: { author: { date: "2024-03-01T10:00:00Z" } }, parents: [{}], repository: { id: 10, url: "https://api.github.com/repos/acme/internal" } },
+        { sha: "upstream-sha", author: { login: "me" }, commit: { author: { date: "2024-05-02T10:00:00Z" } }, parents: [{}], repository: { id: 99, url: "https://api.github.com/repos/oss/upstream" } }
+      ] });
+      if (url.includes("/search/issues")) return response({ total_count: 1, incomplete_results: false, items: [
+        { number: 3, created_at: "2024-05-03T10:00:00Z", user: { login: "me" }, repository_url: "https://api.github.com/repos/oss/upstream" }
+      ] });
+      throw new Error("Unexpected test URL.");
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const activity = await collectGitHubActivity({ token: "t", year: 2024, timezone: "UTC", scope: "all" });
+    expect(activity.statistics.commits).toBe(2);
+    expect(activity.statistics.pullRequestsCreated).toBe(1);
+    expect(activity.months[2]?.commits).toBe(1);
+    expect(activity.months[4]?.commits).toBe(1);
+    expect(activity.coverage).toEqual({ complete: true, repositoriesChecked: 2, repositoriesActive: 2, repositoriesIncomplete: 0 });
+    expect(JSON.stringify(activity)).not.toMatch(/acme|upstream|sha/);
+  });
 });

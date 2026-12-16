@@ -44,6 +44,42 @@ metadata and contribution records are requested. See
 [GitHub authentication](docs/github-authentication.md) and
 [coverage limits](docs/privacy.md).
 
+### Include organization repositories
+
+Like the sister project *github-wrapped*, the collector enumerates
+`/user/repos?visibility=all&affiliation=owner,collaborator,organization_member`,
+unions `/user/orgs` with every organization that owns one of those repositories,
+reads `/orgs/{org}/repos?type=all`, deduplicates by repository id, and (for
+`--scope all`) adds a Search API supplement for contributions to repositories
+outside that inventory.
+
+Organization visibility depends on the token. A shell `GITHUB_TOKEN` (for
+example from an IDE or CI) often sees fewer repositories than your GitHub CLI
+login. To use the `gh` keyring token without printing it:
+
+```sh
+mkdir -p output && GH_TOKEN="$(env -u GITHUB_TOKEN -u GH_TOKEN gh auth token)" \
+  docker run --rm --shm-size=1gb \
+  --security-opt seccomp=seccomp/chromium.json \
+  --user "$(id -u):$(id -g)" \
+  -e GH_TOKEN \
+  -v "$PWD/output:/output:Z" \
+  github-fireworks:local --year 2026 --timezone Europe/Berlin --scope all --format all
+```
+
+- `--scope personal|org|all` selects repositories owned by you, by
+  organizations, or both.
+- `--orgs ORG1,ORG2` restricts organization repositories to an allowlist.
+- `--exclude OWNER` or `--exclude OWNER/REPO` (comma-separated) always wins.
+- `--no-search` disables the Search API supplement (it is also skipped when
+  `--orgs` or `--exclude` is set, because search results cannot be filtered
+  reliably). Search results are capped at 1,000 per query; when the cap is hit,
+  coverage is reported as incomplete.
+
+Classic tokens need `read:org` for private organization membership; SSO-enabled
+organizations must authorize the token, and fine-grained tokens must be approved
+by the organization owner.
+
 ## Offline rendering
 
 Use the included synthetic input or a sanitized activity export:
@@ -62,8 +98,8 @@ Chromium. To inspect the environment, run `--doctor`.
 ## CLI
 
 Run `github-fireworks --help` for the supported flags. Implemented options
-include `--year`, `--timezone`, `--scope`, `--input`, `--token-file`, `--output`,
-`--format`, `--duration`, `--fps`, `--resolution`, `--seed`, `--preview`,
+include `--year`, `--timezone`, `--scope`, `--orgs`, `--exclude`, `--no-search`, `--input`, `--token-file`, `--output`,
+`--format`, `--duration`, `--fps`, `--resolution`, `--orientation`, `--seed`, `--preview`,
 `--benchmark`, `--overwrite`, `--fail-on-partial`, `--json-progress`,
 `--offline`, `--demo`, `--analyze-only`, `--render-only`, `--doctor`,
 `--config`, `--version`, and `--help`. Unsupported options intentionally fail
@@ -71,7 +107,14 @@ instead of being silently ignored.
 
 Formats are `mp4`, `gif`, `png`, `html`, `all`, or a comma-separated selection.
 The renderer currently uses 1280x720, 30 FPS, and 30 seconds by default;
-`--preview` defaults to 640x360, 10 FPS, and 4 seconds.
+`--preview` defaults to 960x540, 24 FPS, and 12 seconds.
+
+`--orientation portrait` renders a 4:5 portrait video (1080x1350, preview
+720x900) for LinkedIn or Instagram feeds; `--resolution 1080x1920` gives 9:16
+(stories). Any resolution taller than wide uses the portrait layout. Portrait
+output goes to `github-fireworks-<year>-portrait/`, so both orientations can
+coexist. Overlay text scales with the frame and stays readable at about 550 px
+width, the typical size of a feed video.
 
 ## Development
 

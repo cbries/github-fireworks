@@ -24,16 +24,9 @@ export interface RenderConfig {
 
 function framePageMarkup(): string {
   return `<!doctype html><html><head><meta charset="utf-8"><style>
-    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071522}
-    #scene{position:absolute;inset:0;width:100%;height:100%}#overlay{position:absolute;inset:0;pointer-events:none;
-    display:flex;align-items:center;justify-content:center;text-align:center;color:#fff4d8;font-family:Georgia,serif;
-    text-shadow:0 3px 16px #020913,0 0 32px #142b40}.title{position:absolute;top:10%;font-size:clamp(28px,5vw,68px);
-    letter-spacing:.04em}.metrics{position:absolute;bottom:15%;font:600 clamp(17px,2.4vw,32px) system-ui,sans-serif;
-    color:#ffdda0}.countdown{position:absolute;top:16%;font:700 clamp(72px,14vw,180px) system-ui,sans-serif;
-    color:#fff1b1}.foot{position:absolute;bottom:8%;font:600 clamp(20px,3vw,42px) system-ui,sans-serif;color:#ffe1a0}
-    .coverage{position:absolute;bottom:4%;font:500 14px system-ui,sans-serif;color:#ffe1a0}
-    </style></head><body><canvas id="scene"></canvas><div id="overlay"><div class="title"></div><div class="metrics"></div>
-    <div class="countdown"></div><div class="foot"></div><div class="coverage"></div></div></body></html>`;
+    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050914}
+    #scene{position:absolute;inset:0;width:100%;height:100%}#overlay{position:absolute;inset:0;pointer-events:none}
+    </style></head><body><canvas id="scene"></canvas><div id="overlay"></div></body></html>`;
 }
 
 export async function launchRenderer(): Promise<Browser> {
@@ -221,7 +214,7 @@ async function encodeVideo(page: Page, activity: Activity, config: RenderConfig,
   const child = spawn("ffmpeg", [
     "-hide_banner", "-loglevel", "error", "-y",
     "-f", "image2pipe", "-vcodec", "png", "-framerate", String(config.fps), "-i", "pipe:0",
-    "-an", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "21",
+    "-an", "-c:v", "libx264", "-preset", "medium", "-crf", "21",
     "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-r", String(config.fps), temporary
   ], { stdio: ["pipe", "ignore", "pipe"] });
   const input = child.stdin;
@@ -257,7 +250,7 @@ async function writeGif(videoPath: string, gifPath: string, durationSeconds: num
     await commandOutput("ffmpeg", [
       "-hide_banner", "-loglevel", "error", "-y", "-ss", String(seek), "-i", videoPath,
       "-filter_complex",
-      "[0:v]fps=15,scale=800:-1:flags=lanczos,split[s0][s1];[s0]palettegen=stats_mode=diff[p];[s1][p]paletteuse=dither=sierra2_4a",
+      "[0:v]fps=15,scale='if(gte(iw,ih),800,-2)':'if(gte(iw,ih),-2,800)':flags=lanczos,split[s0][s1];[s0]palettegen=stats_mode=diff[p];[s1][p]paletteuse=dither=sierra2_4a",
       "-loop", "0", temporary
     ]);
     await rename(temporary, gifPath);
@@ -273,11 +266,12 @@ export async function renderArtifacts(options: {
   directory: string;
   formats: string[];
   overwrite: boolean;
+  baseName?: string;
   progress: (frame: number, total: number) => void;
 }): Promise<{ files: string[]; elapsedMs: number }> {
   const { activity, config, directory, formats, overwrite, progress } = options;
   await mkdir(directory, { recursive: true });
-  const base = `github-fireworks-${activity.year}`;
+  const base = options.baseName ?? `github-fireworks-${activity.year}`;
   const destinations = new Map<string, string>();
   const mp4Requested = formats.includes("mp4");
   const intermediateMp4 = join(directory, `${base}.work.mp4`);
@@ -316,8 +310,9 @@ export async function renderArtifacts(options: {
     if (destinations.has("cover")) {
       const cover = destinations.get("cover")!;
       const finale = destinations.get("finale")!;
-      await atomicWrite(cover, await captureFrame(page, Math.min(config.fps * 2, config.duration * config.fps - 1)));
-      await atomicWrite(finale, await captureFrame(page, Math.floor(config.duration * config.fps * 0.88)));
+      const keyFrames = await page.evaluate(() => window.FireworksRenderer.getKeyFrames());
+      await atomicWrite(cover, await captureFrame(page, keyFrames.cover));
+      await atomicWrite(finale, await captureFrame(page, keyFrames.finale));
       files.push(cover, finale);
     }
     if (destinations.has("gif")) {
@@ -368,17 +363,13 @@ function standaloneHtml(bundle: string, model: string, settings: string): string
   return `<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark"><title>GitHub Fireworks</title><style>
-*{box-sizing:border-box}body{margin:0;background:#071522;color:#fff4d8;font:14px system-ui,sans-serif}
-#scene{width:100vw;height:calc(100vh - 54px);display:block}nav{height:54px;display:flex;gap:8px;align-items:center;justify-content:center}
+*{box-sizing:border-box}body{margin:0;background:#050914;color:#fff4d8;font:14px system-ui,sans-serif}
+#stage{position:relative;width:100vw;height:calc(100vh - 54px)}#scene{width:100%;height:100%;display:block}
+nav{height:54px;display:flex;gap:8px;align-items:center;justify-content:center}
 button{border:1px solid #7994a5;border-radius:6px;padding:8px 14px;background:#1a3445;color:#fff;cursor:pointer}
-#overlay{position:absolute;inset:0 0 54px;pointer-events:none;display:flex;align-items:center;justify-content:center;text-align:center;
-font-family:Georgia,serif;text-shadow:0 3px 16px #020913}.title,.metrics,.countdown,.foot,.coverage{position:absolute;transition:opacity .2s}
-.title{top:9%;font-size:clamp(28px,5vw,68px)}.metrics{bottom:15%;font:600 clamp(14px,2.4vw,30px) system-ui;color:#ffdda0}
-.countdown{top:16%;font:700 clamp(72px,14vw,180px) system-ui;color:#fff1b1}.foot{bottom:7%;font:600 clamp(20px,3vw,42px) system-ui}
-.coverage{bottom:3%;font:500 14px system-ui;color:#ffe1a0}
+#overlay{position:absolute;inset:0;pointer-events:none}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}#error{display:none;padding:2rem;color:#ffd9c9}
-</style></head><body><canvas id="scene"></canvas><div id="overlay"><div class="title"></div><div class="metrics"></div>
-<div class="countdown"></div><div class="foot"></div><div class="coverage"></div></div><div id="error" role="alert">WebGL2 wird von diesem Browser nicht unterstützt.</div>
+</style></head><body><div id="stage"><canvas id="scene"></canvas><div id="overlay"></div></div><div id="error" role="alert">WebGL2 wird von diesem Browser nicht unterstützt.</div>
 <nav><button id="play">Pause</button><button id="restart">Neustart</button><button id="fullscreen">Vollbild</button>
 <button id="motion">Bewegung reduzieren</button></nav>
 <script>${bundle}</script><script>
